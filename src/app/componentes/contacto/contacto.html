@@ -1,0 +1,21 @@
+<section class="contacto" id="contacto">
+  <p class="contacto-kicker">CONTACTO</p>
+  <h2>¿Tienes alguna duda?</h2>
+  <p class="contacto-texto">Escríbenos y te responderemos lo antes posible.</p>
+
+  <form (ngSubmit)="enviarFormulario()">
+    <label for="contacto-name">Nombre y apellidos</label>
+    <input id="contacto-name" type="text" name="name" [(ngModel)]="name" required>
+
+    <label for="contacto-email">Correo electrónico</label>
+    <input id="contacto-email" type="email" name="email" [(ngModel)]="email" required>
+
+    <label for="contacto-telefono">Teléfono</label>
+    <input id="contacto-telefono" type="tel" name="telefono" [(ngModel)]="telefono" required>
+
+    <label for="contacto-mensaje">Mensaje</label>
+    <textarea id="contacto-mensaje" name="mensaje" [(ngModel)]="mensaje" required></textarea>
+
+    <button type="submit" class="botonForm">Enviar</button>
+  </form>
+</section>

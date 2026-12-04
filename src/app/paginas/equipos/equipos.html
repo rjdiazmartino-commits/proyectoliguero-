@@ -1,0 +1,28 @@
+<app-titulo-pagina titulo="Equipos" texto="Los ocho clubes que compiten esta temporada en la Liga Norte."></app-titulo-pagina>
+
+<div class="contenido">
+  <ul class="equipos">
+    @for (equipo of equipos; track equipo.nombre) {
+      <li class="equipo">
+        <span class="escudo" [style.background]="equipo.color" [style.color]="equipo.colorTexto" aria-hidden="true">
+          {{ equipo.abreviatura }}
+        </span>
+        <h2>{{ equipo.nombre }}</h2>
+        <dl>
+          <div>
+            <dt>Ciudad</dt>
+            <dd>{{ equipo.ciudad }}</dd>
+          </div>
+          <div>
+            <dt>Estadio</dt>
+            <dd>{{ equipo.estadio }}</dd>
+          </div>
+          <div>
+            <dt>Fundación</dt>
+            <dd>{{ equipo.fundacion }}</dd>
+          </div>
+        </dl>
+      </li>
+    }
+  </ul>
+</div>

@@ -1,0 +1,113 @@
+:host {
+  display: block;
+}
+
+.contenido {
+  width: min(100% - 48px, 1200px);
+  margin-inline: auto;
+  padding-block: 48px 80px;
+}
+
+.jornadas {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 360px), 1fr));
+  gap: 20px;
+}
+
+/* Tarjeta de cada jornada */
+.jornada {
+  padding: 20px 22px 8px;
+  border: 1px solid var(--c-line);
+  border-radius: 20px;
+  background: var(--c-surface);
+
+  &--actual {
+    border-color: var(--c-pitch-2);
+    box-shadow: 0 0 0 1px var(--c-pitch-2);
+  }
+}
+
+.jornada-cabecera {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.etiqueta {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--c-accent);
+  color: var(--c-pitch);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.fecha {
+  margin-left: auto;
+  color: var(--c-muted);
+  font-size: 13px;
+}
+
+/* Partidos: local · resultado u hora · visitante */
+.partidos {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.partido {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  padding-block: 12px;
+  font-size: 14px;
+  font-weight: 600;
+
+  & + & {
+    border-top: 1px solid var(--c-line);
+  }
+}
+
+.local {
+  text-align: right;
+}
+
+.marcador,
+.hora {
+  min-width: 56px;
+  padding: 4px 10px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.marcador {
+  background: var(--c-pitch);
+  color: #fff;
+  font-weight: 800;
+}
+
+.hora {
+  background: #eef0ea;
+  color: var(--c-muted);
+  font-size: 13px;
+}
+
+@media (max-width: 650px) {
+  .contenido {
+    width: min(100% - 32px, 1200px);
+    padding-block: 32px 56px;
+  }
+
+  .partido {
+    gap: 8px;
+    font-size: 13px;
+  }
+}

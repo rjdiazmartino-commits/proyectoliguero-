@@ -1,0 +1,31 @@
+<app-titulo-pagina titulo="Calendario" texto="14 jornadas a ida y vuelta. Todos los partidos se juegan en domingo."></app-titulo-pagina>
+
+<div class="contenido">
+  <div class="jornadas">
+    @for (jornada of jornadas; track jornada.numero) {
+      <article class="jornada" [class.jornada--actual]="jornada.numero === jornadaActual">
+        <div class="jornada-cabecera">
+          <h2>Jornada {{ jornada.numero }}</h2>
+          @if (jornada.numero === jornadaActual) {
+            <span class="etiqueta">ACTUAL</span>
+          }
+          <p class="fecha">{{ jornada.fecha }}</p>
+        </div>
+
+        <ul class="partidos">
+          @for (partido of jornada.partidos; track partido.local) {
+            <li class="partido">
+              <span class="local">{{ partido.local }}</span>
+              @if (partido.golesLocal !== undefined) {
+                <span class="marcador">{{ partido.golesLocal }} - {{ partido.golesVisitante }}</span>
+              } @else {
+                <span class="hora">{{ partido.hora }}</span>
+              }
+              <span class="visitante">{{ partido.visitante }}</span>
+            </li>
+          }
+        </ul>
+      </article>
+    }
+  </div>
+</div>

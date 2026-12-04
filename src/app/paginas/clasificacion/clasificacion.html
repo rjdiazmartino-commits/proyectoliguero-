@@ -1,0 +1,43 @@
+<app-titulo-pagina titulo="Clasificación" texto="Así va la liga después de la jornada 6."></app-titulo-pagina>
+
+<div class="contenido">
+  <div class="tabla-scroll">
+    <table class="tabla">
+      <thead>
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col" class="col-equipo">EQUIPO</th>
+          <th scope="col"><abbr title="Partidos jugados">PJ</abbr></th>
+          <th scope="col"><abbr title="Ganados">G</abbr></th>
+          <th scope="col"><abbr title="Empatados">E</abbr></th>
+          <th scope="col"><abbr title="Perdidos">P</abbr></th>
+          <th scope="col"><abbr title="Goles a favor">GF</abbr></th>
+          <th scope="col"><abbr title="Goles en contra">GC</abbr></th>
+          <th scope="col"><abbr title="Diferencia de goles">DG</abbr></th>
+          <th scope="col"><abbr title="Puntos">PTS</abbr></th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (fila of clasificacion; track fila.equipo; let i = $index, total = $count) {
+          <tr [class.ascenso]="i < 2" [class.descenso]="i >= total - 2">
+            <td><span class="pos">{{ i + 1 }}</span></td>
+            <th scope="row" class="col-equipo">{{ fila.equipo }}</th>
+            <td>{{ fila.pj }}</td>
+            <td>{{ fila.g }}</td>
+            <td>{{ fila.e }}</td>
+            <td>{{ fila.p }}</td>
+            <td>{{ fila.gf }}</td>
+            <td>{{ fila.gc }}</td>
+            <td>{{ fila.gf - fila.gc }}</td>
+            <td class="pts">{{ fila.pts }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <ul class="leyenda">
+    <li><span class="marca marca--ascenso"></span>Ascenso</li>
+    <li><span class="marca marca--descenso"></span>Descenso</li>
+  </ul>
+</div>
