@@ -1,0 +1,35 @@
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <span class="brand-name">LIGA <strong>NORTE</strong></span>
+      <p class="footer-text">¿Tienes alguna pregunta o duda? Escríbenos y te respondemos.</p>
+    </div>
+
+    <button class="botonForm" (click)="abrirModal()">
+      Pregunta / Duda
+    </button>
+  </div>
+
+  <p class="footer-copy">© 2026 Liga Norte. Todos los derechos reservados.</p>
+</footer>
+
+@if (modalAbierto) {
+  <form (ngSubmit)="enviarDuda()">
+    <label for="duda-nombre">Nombre</label>
+    <input id="duda-nombre" type="text" name="nombre" [(ngModel)]="nombre" required>
+
+    <label for="duda-apellidos">Apellidos</label>
+    <input id="duda-apellidos" type="text" name="apellidos" [(ngModel)]="apellidos" required>
+
+    <label for="duda-telefono">Número de teléfono</label>
+    <input id="duda-telefono" type="tel" name="telefono" [(ngModel)]="telefono" required>
+
+    <label for="duda-comentario">Comentario</label>
+    <textarea id="duda-comentario" name="comentario" rows="4" [(ngModel)]="comentario" required></textarea>
+
+    <div>
+      <button type="submit" class="botonForm">Enviar</button>
+      <button type="button" class="botonForm" (click)="cerrarModal()">Cancelar</button>
+    </div>
+  </form>
+}
