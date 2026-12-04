@@ -1,0 +1,20 @@
+<button class="botonForm" (click)="abrirModal()">
+    Inscribete
+</button>
+@if (modalAbierto) {
+  <form (ngSubmit)="enviarFormulario()">
+    <label for="name">Nombre y apellidos</label>
+    <input id="name" type="text" name="name" [(ngModel)]="name" required>
+
+    <label for="email">Correo electrónico</label>
+    <input id="email" type="email" name="email" [(ngModel)]="email" required>
+
+    <label for="telefono">Teléfono</label>
+    <input id="telefono" type="tel" name="telefono" [(ngModel)]="telefono" required>
+
+    <div>
+      <button type="submit" class="botonForm">Enviar</button>
+      <button type="button" class="botonForm" (click)="cerrarModal()">Cancelar</button>
+    </div>
+  </form>
+}
