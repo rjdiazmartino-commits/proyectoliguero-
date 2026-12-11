@@ -41,6 +41,7 @@ export class Inscripcion {
       this.cerrarModal(); 
 
     } catch (error) {
+      alert('Error al enviar el correo. Por favor, inténtalo de nuevo más tarde.');
       console.error('Error al enviar el correo:', error);
     }
   }
