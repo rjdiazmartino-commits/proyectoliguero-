@@ -6,11 +6,11 @@ const { MongoClient } = require('mongodb'); //cliente de mongo
 
 require('dotenv').config();
 
-const app = express();
+const server = express();
 const port = process.env.PORT;
 
-app.use(express.json);
-app.use(cors({origin: 'http://localhost:4200'}));
+server.use(express.json);
+server.use(cors({origin: 'http://localhost:4200'}));
 
 // Conexión a la base de datos MongoDB
 const client = new MongoClient(process.env.MONGO_URI);
@@ -24,8 +24,8 @@ async function arrancarServidor() {
         await client.connect();
         console.log('Conectado a MongoDB');
 
-        app.listen(port, () => {
-            console.log(`Servidor escuchando en http://localhost:${port}`);
+        server.listen(PORT, () => {
+            console.log(`Servidor escuchando en ${PORT}`);
         });
     } catch (error) {
         console.error('Error al arrancar el servidor:', error);
@@ -38,11 +38,11 @@ arrancarServidor();
 
 
 // ruta principal
-app.get('/', (req, res) => {
+server.get('/', (req, res) => {
     res.send('Servidor funcionando');
 });
 
 // api obtener arbitros
-app.get('/api/arbitros', (req, res) => {
+server.get('/api/arbitros', (req, res) => {
 
 });
