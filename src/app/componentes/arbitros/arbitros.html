@@ -1,1 +1,24 @@
-<p>arbitros works!</p>
+<section class="paginasArbitros">
+  <h1>Arbitros</h1>
+  <p>Estos son los arbitros de la liga.</p>
+
+@if (cargando()) {
+    <p> Cargando arbitros... </p>
+} @else if (error()) {
+    <p> Error al cargar arbitros. </p>
+} @else {
+    <div class="listaArbitros">
+        @for (arbitro of arbitros(); track arbitro._id) {
+            <article class="tarjeta">
+                <h2>{{arbitro.nombre}}</h2>
+                <p>DEPORTE: {{arbitro.deporte}}</p>
+                <p>Partidos arbitrados: {{arbitro.partidos}}</p>
+            </article>
+        } @empty {
+        <p>No hay arbitros</p>
+        }
+    </div>
+} 
+
+
+</section>

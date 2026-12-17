@@ -24,8 +24,8 @@ async function arrancarServidor() {
         await client.connect();
         console.log('Conectado a MongoDB');
 
-        server.listen(PORT, () => {
-            console.log(`Servidor escuchando en ${PORT}`);
+        server.listen(port, () => {
+            console.log(`Servidor escuchando en ${port}`);
         });
     } catch (error) {
         console.error('Error al arrancar el servidor:', error);
@@ -44,5 +44,20 @@ server.get('/', (req, res) => {
 
 // api obtener arbitros
 server.get('/api/arbitros', (req, res) => {
+    try {
+        //json con el contenido de mi consulta a bd
+        const arbitros = db.collection('arbitros').find({}).project({
+            nombre: 1,
+        partidos: 1,
+        deporte: 1
+        }).toArray();
 
+        res.json(arbitros);
+
+    } catch {
+        console.error()
+        res.status(500).json ({
+            mensaje : "Error al obtener árbitros."
+        })
+    }
 });
